@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>连大厨餐厅 · 菜单</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F2;--card:#FFF;--primary:#C8553D;--primary-light:#FDF0ED;--accent:#D4A259;--text:#2C1810;--text-light:#7A6B5D;--text-muted:#B8A99A;--border:#EDE5DB;--dark:#1A0F0A;--shadow:0 2px 20px rgba(44,24,16,0.06);--shadow-md:0 4px 24px rgba(44,24,16,0.1);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden;}
+.hero{background:var(--dark);color:#fff;padding:44px 24px 36px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 10%,rgba(200,85,61,0.25),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(212,162,89,0.15),transparent 50%);pointer-events:none;}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.hero-badge{display:inline-block;font-size:10px;letter-spacing:3px;color:var(--accent);border:1px solid rgba(212,162,89,0.35);padding:4px 12px;border-radius:20px;font-weight:500;}
+.hero-chef-icon{font-size:42px;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:34px;font-weight:900;letter-spacing:3px;line-height:1.25;margin-bottom:8px;}
+.hero h1 span{color:var(--accent);}
+.hero-cert{display:inline-flex;align-items:center;gap:6px;background:rgba(212,162,89,0.15);border:1px solid rgba(212,162,89,0.25);border-radius:8px;padding:6px 12px;margin-bottom:12px;}
+.hero-cert-icon{font-size:16px;}
+.hero-cert-text{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:0.5px;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.5);font-weight:300;line-height:1.8;margin-bottom:18px;}
+.hero-stats{display:flex;gap:24px;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;color:var(--accent);}
+.hero-stat-label{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 12px;}
+.nav-scroll{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.nav-scroll::-webkit-scrollbar{display:none;}
+.nav-tab{flex-shrink:0;padding:13px 14px;font-size:12px;font-weight:500;color:var(--text-muted);border:none;background:none;cursor:pointer;font-family:inherit;position:relative;white-space:nowrap;transition:color 0.3s;}
+.nav-tab.active{color:var(--primary);font-weight:700;}
+.nav-tab.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:2.5px;background:var(--primary);border-radius:2px;}
+.search-wrap{padding:12px 16px 0;}
+.search-box{width:100%;padding:11px 14px 11px 40px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);font-size:14px;font-family:inherit;color:var(--text);outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='%23B8A99A' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;transition:border 0.2s;}
+.search-box:focus{border-color:var(--primary);}
+.menu-wrap{padding:0 16px 100px;}
+.cat-header{padding:22px 0 10px;display:flex;align-items:center;gap:10px;}
+.cat-icon{font-size:22px;}
+.cat-name{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;}
+.cat-line{flex:1;height:1px;background:var(--border);}
+.cat-count{font-size:11px;color:var(--text-muted);font-weight:500;}
+.item{display:flex;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:7px;box-shadow:var(--shadow);animation:fadeIn 0.35s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.item-emoji{width:48px;height:48px;border-radius:12px;font-size:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(135deg,#FFF8F2,#FFECD6);}
+.item-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;}
+.item-top{display:flex;align-items:center;gap:5px;margin-bottom:1px;}
+.item-name{font-size:14px;font-weight:700;letter-spacing:0.3px;}
+.item-badge{font-size:9px;padding:1.5px 5px;border-radius:4px;font-weight:600;}
+.badge-hot{background:#FFF0E0;color:#C8553D}.badge-new{background:#E8F5E9;color:#2E7D32}.badge-special{background:#FDE8EF;color:#C62828}.badge-secret{background:#EDE7F6;color:#5E35B1}
+.item-desc{font-size:11px;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.item-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;flex-shrink:0;padding-left:6px;}
+.item-price{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:900;color:var(--primary);}
+.item-unit{font-size:9px;color:var(--text-muted);}
+.footer{background:var(--dark);color:rgba(255,255,255,0.45);padding:36px 24px;text-align:center;font-size:11px;line-height:2.2;}
+.footer-logo{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--accent);font-weight:900;letter-spacing:2px;margin-bottom:4px;}
+.footer-cert{font-size:10px;color:rgba(212,162,89,0.7);margin-bottom:10px;}
+.empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:13px;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-top"><div class="hero-badge">EST. 2024 · 匠心家味</div><div class="hero-chef-icon">👨‍🍳</div></div>
+  <h1>连大厨<span>餐厅</span></h1>
+  <div class="hero-cert"><span class="hero-cert-icon">🏅</span><span class="hero-cert-text">国家中级中式烹调师</span></div>
+  <div class="hero-sub">温州风味 · 地道家常 · 真材实料<br>每一道菜，都是大厨的拿手好菜</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="statDishes">0</div><div class="hero-stat-label">道菜品</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="statCats">0</div><div class="hero-stat-label">大分类</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">现点现做</div></div>
+  </div>
+</div>
+<div class="nav"><div class="nav-scroll" id="navScroll"></div></div>
+<div class="search-wrap"><input class="search-box" placeholder="搜索菜品..." oninput="onSearch(this.value)" id="searchInput"></div>
+<div class="menu-wrap" id="menuWrap"></div>
+<div class="footer">
+  <div class="footer-logo">连大厨餐厅</div>
+  <div class="footer-cert">🏅 国家中级中式烹调师</div>
+  温州风味 · 家常小炒 · 海鲜时令<br>用心烹饪，只为每一口满足<br><br>© 2024-2026 连大厨餐厅
+</div>
+<script>
+const MENU={
+"🍜 面食":[
+{e:"🍲",name:"炒年糕",desc:"Q弹年糕，配菜自选",tag:"hot",price:22},{e:"🍝",name:"炒面",desc:"面条自选，配菜随心",tag:"hot",price:18},{e:"🍜",name:"红烧牛肉面",desc:"浓郁牛肉汤底，面条劲道",tag:"",price:28},{e:"🍅",name:"番茄牛腩面",desc:"酸甜番茄配软烂牛腩",tag:"",price:28},{e:"🐂",name:"牛尾面",desc:"醇厚牛尾汤，鲜到心里",tag:"special",price:38},{e:"🥚",name:"西红柿鸡蛋面",desc:"经典家常味道",tag:"",price:16},{e:"🦴",name:"排骨面",desc:"大块排骨，超满足",tag:"",price:26},{e:"🥩",name:"肉丝面",desc:"嫩滑肉丝，鲜香可口",tag:"",price:18},{e:"🦐",name:"三鲜面",desc:"虾仁鱿鱼肉丝三鲜",tag:"",price:26},{e:"🥚",name:"鸡蛋炸酱面",desc:"浓香炸酱配嫩滑鸡蛋",tag:"new",price:18},{e:"🐟",name:"鱼丸面",desc:"Q弹鱼丸，鲜美汤底",tag:"new",price:20},{e:"🍝",name:"炸酱面",desc:"酱香浓郁，面条劲道",tag:"",price:16},{e:"🌶️",name:"酸辣粉",desc:"酸辣过瘾，Q弹爽滑",tag:"",price:16},
+],
+"🍚 米饭主食":[
+{e:"🍚",name:"米饭",desc:"香软白米饭",tag:"",price:3},{e:"🍙",name:"招牌温州糯米饭",desc:"糯香扑鼻，温州特色",tag:"special",price:12},{e:"🥞",name:"特色酱香饼",desc:"酱香浓郁，外酥里软",tag:"special",price:15},
+],
+"🥟 饺子·汤包·粽子":[
+{e:"🥟",name:"饺子",desc:"手工现包，馅料十足",tag:"hot",price:22},{e:"🥟",name:"汤包",desc:"皮薄汁多，鲜美无比",tag:"",price:20},{e:"🍙",name:"粽子",desc:"端午味道，随时享用",tag:"",price:8},
+],
+"🥩 牛肉系列":[
+{e:"🥩",name:"牛排",desc:"可选熟度，鲜嫩多汁",tag:"special",price:58},{e:"🍖",name:"清炖牛肋条",desc:"软烂入味，汤鲜肉嫩",tag:"",price:48},{e:"🍅",name:"番茄牛腩",desc:"酸甜番茄炖软烂牛腩",tag:"",price:42},{e:"🥬",name:"葱香牛肉",desc:"葱油飘香，牛肉嫩滑",tag:"",price:38},{e:"🌿",name:"特色孜然牛肉",desc:"孜然飘香，风味十足",tag:"special",price:42},{e:"🥬",name:"洋葱炒牛肉",desc:"洋葱甜香配嫩滑牛肉",tag:"new",price:38},{e:"🔥",name:"双葱炒胸口油",desc:"双葱爆炒，脂香浓郁",tag:"special",price:45},
+],
+"🐷 猪肉系列":[
+{e:"🥚",name:"肉饼蒸蛋",desc:"嫩滑蒸蛋，肉香四溢",tag:"",price:22},{e:"🍆",name:"肉末茄子",desc:"茄子入味，下饭神器",tag:"",price:22},{e:"🍄",name:"五花肉炒香菇",desc:"浓香五花配鲜香菇",tag:"",price:28},{e:"🐷",name:"特色锅包肉",desc:"外酥里嫩，酸甜可口",tag:"special",price:32},{e:"🦴",name:"红烧排骨",desc:"色泽红亮，肉质酥烂",tag:"",price:38},{e:"🥓",name:"钱江肉丝",desc:"杭帮经典，咸甜交织",tag:"",price:28},{e:"🍖",name:"红烧猪蹄",desc:"软糯Q弹，满满胶原",tag:"",price:35},{e:"🥤",name:"可乐猪蹄",desc:"可乐炖出的甜蜜味道",tag:"",price:35},{e:"🥟",name:"特色瘦肉丸",desc:"手打肉丸，弹牙鲜美",tag:"special",price:26},{e:"🍬",name:"糖醋里脊",desc:"酸甜可口，外酥里嫩",tag:"hot",price:32},{e:"🥘",name:"红烧肉",desc:"肥而不腻，入口即化",tag:"",price:36},
+],
+"🐑 羊肉系列":[
+{e:"🌿",name:"特色孜然羊肉",desc:"西北风味，孜然飘香",tag:"special",price:45},{e:"🍖",name:"特色羊排",desc:"外焦里嫩，香气扑鼻",tag:"special",price:58},{e:"🥘",name:"红烧羊排",desc:"浓郁酱香，软烂脱骨",tag:"",price:55},{e:"🌿",name:"香菜碎羊肉",desc:"香菜清香配鲜嫩羊肉",tag:"new",price:42},
+],
+"🐔 鸡鸭禽类":[
+{e:"🍗",name:"特色大盘鸡",desc:"土豆宽面鸡肉一锅香",tag:"special",price:52},{e:"🍗",name:"奥尔良鸡翅",desc:"烤翅香到舔手指",tag:"",price:28},{e:"🥜",name:"宫保鸡丁",desc:"花生鸡丁，麻辣鲜香",tag:"",price:28},{e:"🌶️",name:"酸辣鸡胗",desc:"脆嫩爽口，酸辣开胃",tag:"",price:26},{e:"🍋",name:"泰式柠檬鸡肉",desc:"清新柠檬酸辣风味",tag:"new",price:32},{e:"🌶️",name:"辣子鸡",desc:"麻辣鲜香，外酥里嫩",tag:"hot",price:35},{e:"🍗",name:"可乐鸡翅",desc:"甜香入味，外焦里嫩",tag:"",price:26},{e:"🥘",name:"黄焖鸡",desc:"汁浓肉烂，下饭神器",tag:"",price:32},{e:"🍛",name:"咖喱鸡",desc:"浓郁咖喱，鸡肉嫩滑",tag:"",price:30},{e:"🌶️",name:"口水鸡",desc:"麻辣鲜香，口水直流",tag:"hot",price:28},{e:"🍯",name:"照烧鸡腿肉",desc:"甜咸酱汁，鸡腿多汁",tag:"new",price:30},
+],
+"🐟 海鲜水产":[
+{e:"🐟",name:"红烧鱼",desc:"酱香浓郁，肉质鲜嫩",tag:"hot",price:38},{e:"🍋",name:"泰式柠檬酸辣鱼",desc:"东南亚风味，酸辣鲜香",tag:"new",price:42},{e:"🍄",name:"香菇包虾滑",desc:"Q弹虾滑配鲜香菇",tag:"",price:32},{e:"🌶️",name:"青椒包虾滑",desc:"青椒清香包裹Q弹虾滑",tag:"new",price:32},{e:"🌰",name:"蒜香开背虾",desc:"蒜香四溢，虾肉弹牙",tag:"",price:48},{e:"🦐",name:"油焖大虾",desc:"鲜香弹牙，入口即化",tag:"",price:52},{e:"🐙",name:"特色鱿鱼",desc:"鲜香弹牙，特色调味",tag:"special",price:30},{e:"🐟",name:"香煎三文鱼",desc:"外酥内嫩，营养丰富",tag:"",price:45},{e:"🌶️",name:"辣炒花甲",desc:"花甲鲜美，辣味十足",tag:"",price:28},{e:"🍳",name:"炒花甲",desc:"原味爆炒，鲜嫩多汁",tag:"",price:26},{e:"🦀",name:"香辣青蟹",desc:"肥美青蟹，香辣入味",tag:"",price:88},{e:"🦀",name:"泰式酸辣螃蟹",desc:"酸辣鲜甜，异域风味",tag:"new",price:88},{e:"🦞",name:"三葱爆龙虾",desc:"葱香浓郁，龙虾鲜甜",tag:"special",price:128},{e:"🦪",name:"炒蛏子",desc:"鲜嫩蛏子，简单美味",tag:"",price:35},{e:"🦪",name:"蒸生蚝",desc:"蒜蓉粉丝，鲜到爆",tag:"",price:38},{e:"🦐",name:"蒜蓉粉丝虾",desc:"蒜蓉粉丝配鲜虾",tag:"new",price:48},{e:"🦐",name:"椒盐大虾",desc:"外酥里嫩，椒盐飘香",tag:"hot",price:52},{e:"🍋",name:"柠檬酸辣虾",desc:"酸辣清新，虾肉弹牙",tag:"new",price:48},{e:"💚",name:"芥末虾球",desc:"芥末冲鼻，虾球Q弹",tag:"special",price:42},{e:"🔥",name:"烤虾滑",desc:"外焦里嫩，鲜香弹牙",tag:"new",price:30},
+],
+"🔥 麻辣香锅":[
+{e:"🔥",name:"麻辣香锅",desc:"配菜自选，无辣不欢",tag:"hot",price:45},
+],
+"🥚 蛋类":[
+{e:"🍳",name:"煎蛋",desc:"金黄酥脆，简单美味",tag:"",price:5},{e:"🥚",name:"水煮蛋",desc:"营养满分的白煮蛋",tag:"",price:3},{e:"🥚",name:"卤蛋",desc:"仅红烧锅底可加",tag:"",price:4},{e:"🌶️",name:"酸辣鸡蛋",desc:"酸辣开胃，蛋香浓郁",tag:"",price:16},{e:"🌿",name:"韭黄炒蛋",desc:"韭黄鲜嫩，蛋香四溢",tag:"",price:18},{e:"🍅",name:"西红柿炒鸡蛋",desc:"永远的经典，酸甜下饭",tag:"",price:16},{e:"🥓",name:"火腿炒蛋",desc:"火腿鲜香配嫩滑鸡蛋",tag:"",price:18},{e:"🔥",name:"公瑾爆蛋",desc:"焦香酥脆，蛋香四溢",tag:"special",price:20},
+],
+"🥬 蔬菜·凉菜":[
+{e:"🥬",name:"清炒上海青",desc:"清爽嫩滑，简单好吃",tag:"",price:14},{e:"🍄",name:"香菇炒青菜",desc:"鲜香嫩滑，家常美味",tag:"",price:16},{e:"🥬",name:"蚝油生菜",desc:"蚝油鲜香，生菜脆嫩",tag:"",price:14},{e:"🥬",name:"白灼生菜",desc:"含秘制酱料",tag:"secret",price:14},{e:"🥬",name:"白灼白菜",desc:"含秘制酱料",tag:"secret",price:14},{e:"🍄",name:"白灼金针菇",desc:"含秘制酱料",tag:"secret",price:16},{e:"🥦",name:"白灼西兰花",desc:"含秘制酱料",tag:"secret",price:16},{e:"🥒",name:"拍黄瓜",desc:"清脆爽口，开胃凉菜",tag:"",price:12},{e:"🥔",name:"酸辣土豆丝",desc:"酸辣脆爽，下饭必备",tag:"",price:14},{e:"🥔",name:"凉拌土豆丝",desc:"爽脆开胃的凉菜",tag:"",price:14},{e:"🥬",name:"酸辣白菜",desc:"酸辣爽口，简单下饭",tag:"",price:14},{e:"🥬",name:"干锅包菜",desc:"干香微辣，越炒越香",tag:"",price:16},{e:"🍯",name:"黄油煎口蘑",desc:"黄油香气，口蘑鲜嫩",tag:"new",price:20},{e:"🌽",name:"蒸玉米",desc:"甜糯可口，原汁原味",tag:"",price:8},{e:"🦐",name:"虾皮",desc:"补钙小能手",tag:"",price:6},{e:"🥗",name:"呛拌西葫芦丝",desc:"清爽脆嫩，开胃凉菜",tag:"new",price:14},{e:"🌶️",name:"新三鲜",desc:"酸辣素菜！包菜+西红柿+青辣椒",tag:"special",price:18},{e:"🥬",name:"凉拌莴笋",desc:"清脆爽口，清淡开胃",tag:"",price:14},{e:"🍄",name:"凉拌木耳",desc:"爽滑脆嫩，酸辣可口",tag:"",price:14},{e:"🥦",name:"蒜蓉西兰花",desc:"清淡爽口，营养满分",tag:"",price:16},{e:"🌶️",name:"青椒肉丝",desc:"鲜辣下饭，经典家常",tag:"",price:22},{e:"🍆",name:"鱼香茄子",desc:"酱香浓厚，茄子入味",tag:"hot",price:20},{e:"🥬",name:"醋溜白菜",desc:"酸辣脆爽，简单美味",tag:"",price:14},{e:"🥜",name:"干煸四季豆",desc:"干香麻辣，越嚼越香",tag:"",price:18},
+],
+"🍲 汤品":[
+{e:"🌽",name:"玉米排骨汤",desc:"奶白鲜甜，营养丰富",tag:"",price:28},{e:"🥘",name:"牛尾汤",desc:"醇厚鲜美，滋补暖身",tag:"special",price:48},{e:"🥣",name:"紫菜蛋花汤",desc:"鲜香清淡，暖胃舒心",tag:"",price:10},{e:"🐟",name:"鱼丸汤",desc:"Q弹鱼丸，清鲜暖胃",tag:"new",price:18},
+],
+"🍵 茶饮":[
+{e:"🍵",name:"人参茶",desc:"滋补养生，温暖身心",tag:"special",price:18},{e:"🥤",name:"酸梅汤",desc:"冰镇酸甜，解腻神器",tag:"",price:8},{e:"🍵",name:"红枣枸杞茶",desc:"养生暖身，甜丝丝的",tag:"",price:12},
+],
+"🍰 甜品":[
+{e:"💜",name:"芋泥麻薯",desc:"软糯香甜，幸福满满",tag:"",price:16},{e:"🥧",name:"美味蛋挞",desc:"酥脆外壳，奶香内馅",tag:"",price:12},{e:"🍡",name:"汤圆",desc:"软糯香甜，油炸/水煮可选",tag:"",price:12},
+],
+};
+const catNames=Object.keys(MENU);
+const catIcons={"🍜 面食":"🍜","🍚 米饭主食":"🍚","🥟 饺子·汤包·粽子":"🥟","🥩 牛肉系列":"🥩","🐷 猪肉系列":"🐷","🐑 羊肉系列":"🐑","🐔 鸡鸭禽类":"🐔","🐟 海鲜水产":"🐟","🔥 麻辣香锅":"🔥","🥚 蛋类":"🥚","🥬 蔬菜·凉菜":"🥬","🍲 汤品":"🍲","🍵 茶饮":"🍵","🍰 甜品":"🍰"};
+const badgeMap={hot:'<span class="item-badge badge-hot">招牌</span>',new:'<span class="item-badge badge-new">新品</span>',special:'<span class="item-badge badge-special">特色</span>',secret:'<span class="item-badge badge-secret">秘制</span>'};
+let activeTab=0,searchQuery='';
+function init(){let total=0;catNames.forEach(c=>total+=MENU[c].length);document.getElementById('statDishes').textContent=total;document.getElementById('statCats').textContent=catNames.length;renderNav();renderAll();}
+function renderNav(){document.getElementById('navScroll').innerHTML=catNames.map((c,i)=>`<button class="nav-tab ${i===activeTab?'active':''}" onclick="scrollToCat(${i})">${c.replace(/^.+?\s/u,'')}</button>`).join('');}
+function scrollToCat(i){activeTab=i;renderNav();const el=document.getElementById('cat-'+i);if(el){const navH=document.querySelector('.nav')?.offsetHeight||0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-navH-8,behavior:'smooth'});}document.querySelectorAll('.nav-tab')[i]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+function onSearch(v){searchQuery=v.trim().toLowerCase();renderAll();}
+function renderAll(){const wrap=document.getElementById('menuWrap');let html='';catNames.forEach((cat,ci)=>{const items=MENU[cat].filter(it=>!searchQuery||it.name.includes(searchQuery)||it.desc.includes(searchQuery));if(!items.length)return;const icon=catIcons[cat]||'🍽';const label=cat.replace(/^.+?\s/u,'');html+=`<div id="cat-${ci}"><div class="cat-header"><span class="cat-icon">${icon}</span><span class="cat-name">${label}</span><span class="cat-line"></span><span class="cat-count">${items.length}道</span></div>`;items.forEach((it,ii)=>{html+=`<div class="item" style="animation-delay:${ii*0.025}s"><div class="item-emoji">${it.e}</div><div class="item-body"><div class="item-top"><span class="item-name">${it.name}</span>${badgeMap[it.tag]||''}</div><div class="item-desc">${it.desc}</div></div><div class="item-right"><span class="item-price">¥${it.price}</span><span class="item-unit">/份</span></div></div>`;});html+=`</div>`;});if(!html)html='<div class="empty">没有找到相关菜品</div>';wrap.innerHTML=html;}
+let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){window.requestAnimationFrame(()=>{updateActiveTab();ticking=false;});ticking=true;}});
+function updateActiveTab(){const offset=document.querySelector('.nav')?.getBoundingClientRect().bottom||0;let current=0;catNames.forEach((c,i)=>{const el=document.getElementById('cat-'+i);if(el&&el.getBoundingClientRect().top<=offset+50)current=i;});if(current!==activeTab){activeTab=current;renderNav();document.querySelectorAll('.nav-tab')[current]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}}
+init();
+</script>
+</body>
+</html>
